@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "auth-missing-direct",
+  "class": "missing-authorization",
+  "title": "Anyone can replace the admin",
+  "expectation": "detect",
+  "expected": [{ "rule": "missing-auth", "file": "vulnerable/src/lib.rs", "line": 22 }],
+  "incidental": [
+    {
+      "rule": "contractmeta-missing",
+      "file": "vulnerable/src/lib.rs",
+      "line": 10,
+      "why": "The contract has no metadata. That has nothing to do with this defect."
+    }
+  ],
+  "rationale": "set_admin writes the admin and nothing on its path calls require_auth.",
+  "impact": "Any caller becomes the admin.",
+  "fix": "Load the stored admin and call require_auth on it before the write.",
+  "test": "anyone_can_replace_the_admin",
+  "authored_on": "2026-12-25"
+}

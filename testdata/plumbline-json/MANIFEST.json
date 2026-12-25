@@ -1,0 +1,9 @@
+{
+  "plumbline_commit": "db3d869839623ab1c0190ecd7f5a6dd771517c33",
+  "sha256": {
+    "arithmetic-truncating-cast.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
+    "arithmetic-truncating-cast.vulnerable.json": "e0d9b3db690b929de54340f3332fe3fbfc67c15fc7c487ce5a00b77f4d64362e",
+    "auth-missing-direct.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
+    "auth-missing-direct.vulnerable.json": "83644c1979bf3070383656a2de3ca4025516226fb880db54858a1ffd13ee4a92"
+  }
+}
