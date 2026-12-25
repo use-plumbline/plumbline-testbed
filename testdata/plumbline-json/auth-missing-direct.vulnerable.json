@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "findings": [
+    {
+      "rule": "contractmeta-missing",
+      "severity": "note",
+      "file": "vulnerable/src/lib.rs",
+      "line": 10,
+      "column": 1,
+      "message": "contract declaration has no authored contractmeta! entry"
+    },
+    {
+      "rule": "missing-auth",
+      "severity": "error",
+      "file": "vulnerable/src/lib.rs",
+      "line": 22,
+      "column": 12,
+      "message": "set_admin writes storage but no path through it calls require_auth (write at line 23)"
+    }
+  ],
+  "skipped": [],
+  "summary": {
+    "filesLinted": 1,
+    "findings": 2,
+    "errors": 1,
+    "warnings": 0,
+    "notes": 1
+  }
+}

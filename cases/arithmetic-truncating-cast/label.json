@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "arithmetic-truncating-cast",
+  "class": "arithmetic",
+  "title": "A cast to u64 discards the high bits and the sign of a deposit",
+  "expectation": "expected-miss",
+  "expected": [{ "rule": null, "file": "vulnerable/src/lib.rs", "line": 19, "code": "amount as u64" }],
+  "incidental": [
+    {
+      "rule": "contractmeta-missing",
+      "file": "vulnerable/src/lib.rs",
+      "line": 10,
+      "why": "The contract has no metadata. That has nothing to do with this defect."
+    }
+  ],
+  "miss_reason": "No rule looks at casts. unchecked-arithmetic covers + - * and their compound forms, and the addition here saturates.",
+  "rationale": "amount as u64 keeps the low 64 bits, so 2^64 + 5 becomes 5 and -1 becomes u64::MAX.",
+  "impact": "A deposit of -1 is credited as 18446744073709551615.",
+  "fix": "Convert with u64::try_from and return an error when the amount does not fit.",
+  "test": "a_negative_deposit_is_credited_as_a_fortune",
+  "authored_on": "2026-12-25",
+  "limits": "Balances sit in instance storage to keep the case short. A real contract should use persistent storage."
+}

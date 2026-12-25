@@ -1,0 +1,7 @@
+/target/
+/bin/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+test_snapshots/
