@@ -4,7 +4,7 @@
   "class": "arithmetic",
   "title": "A cast to u64 discards the high bits and the sign of a deposit",
   "expectation": "expected-miss",
-  "expected": [{ "rule": null, "file": "vulnerable/src/lib.rs", "line": 20 }],
+  "expected": [{ "rule": null, "file": "vulnerable/src/lib.rs", "line": 19, "code": "amount as u64" }],
   "incidental": [
     {
       "rule": "contractmeta-missing",

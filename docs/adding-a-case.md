@@ -22,7 +22,7 @@ shows nothing new.
 | Field | |
 |---|---|
 | `expectation` | `detect`; `expected-miss` for a real defect Plumbline does not report; `expected-false-alarm` for correct code it reports anyway |
-| `expected` | Rule, file and line of the defect. In an `expected-miss`, `rule` is `null` if no rule exists. |
+| `expected` | Rule, file and line of the defect, and `code` quoted from that line. In an `expected-miss`, `rule` is `null` if no rule exists. |
 | `incidental` | Every other finding on the vulnerable contract, each with a `why`. Required even when empty: that says someone looked. |
 | `miss_reason`, `fp_reason` | Required for `expected-miss` and `expected-false-alarm` |
 | `rationale`, `impact`, `fix` | A sentence or two each |

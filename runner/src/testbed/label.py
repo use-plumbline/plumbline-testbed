@@ -2,7 +2,7 @@
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 EXPECTATIONS = ("detect", "expected-miss", "expected-false-alarm")
@@ -26,6 +26,8 @@ class Place:
     rule: str
     file: str
     line: int
+    # Quoted from the line, so that a label cannot drift off its defect unseen.
+    code: str = field(default="", compare=False)
 
 
 @dataclass(frozen=True)
@@ -66,7 +68,7 @@ def parse(text: str) -> Label:
         if (expectation == name) != (reason in data):
             raise LabelError(f"{reason} goes with {name}, and only with it")
     expected = _places(data["expected"], "expected", rule_optional=expectation == "expected-miss")
-    incidental = _places(data["incidental"], "incidental", needs_why=True)
+    incidental = _places(data["incidental"], "incidental", says="why")
     if not expected:
         raise LabelError("expected is empty: say where the defect is")
     if len({*expected, *incidental}) != len(expected) + len(incidental):
@@ -74,10 +76,10 @@ def parse(text: str) -> Label:
     return Label(data["id"], expectation, expected, incidental, data["test"])
 
 
-def _places(items, name, *, rule_optional=False, needs_why=False) -> tuple[Place, ...]:
+def _places(items, name, *, rule_optional=False, says="code") -> tuple[Place, ...]:
     if not isinstance(items, list):
         raise LabelError(f"{name} is not a list")
-    keys = {"rule", "file", "line"} | ({"why"} if needs_why else set())
+    keys = {"rule", "file", "line", says}
     out = []
     for item in items:
         if not isinstance(item, dict) or set(item) != keys:
@@ -91,9 +93,9 @@ def _places(items, name, *, rule_optional=False, needs_why=False) -> tuple[Place
             raise LabelError(f"{name} has a bad line {line!r}")
         if not isinstance(item["file"], str) or not item["file"].startswith("vulnerable/"):
             raise LabelError(f"{name} must point into vulnerable/")
-        if needs_why and (not isinstance(item["why"], str) or not item["why"].strip()):
-            raise LabelError(f"{name} needs a why")
-        out.append(Place(rule, item["file"], line))
+        if not isinstance(item[says], str) or not item[says].strip():
+            raise LabelError(f"{name} has an empty {says}")
+        out.append(Place(rule, item["file"], line, item.get("code", "")))
     return tuple(out)
 
 
@@ -105,8 +107,8 @@ def load_case(directory: Path) -> Label:
             raise LabelError(f"id {label.id!r} does not match the directory")
         for place in (*label.expected, *label.incidental):
             lines = (directory / place.file).read_text(encoding="utf-8").splitlines()
-            if place.line > len(lines) or not lines[place.line - 1].strip():
-                raise LabelError(f"{place.file}:{place.line} is not a line of code")
+            if place.line > len(lines) or place.code not in lines[place.line - 1]:
+                raise LabelError(f"{place.file}:{place.line} does not contain {place.code!r}")
         for variant in ("vulnerable", "fixed"):
             if not (directory / variant / "src" / "lib.rs").is_file():
                 raise LabelError(f"no {variant}/src/lib.rs")

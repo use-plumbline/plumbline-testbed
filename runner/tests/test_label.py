@@ -69,7 +69,7 @@ def case(tmp_path):
         d = tmp_path / "auth-missing-direct"
         for variant in ("vulnerable", "fixed"):
             (d / variant / "src").mkdir(parents=True)
-            (d / variant / "src" / "lib.rs").write_text("line\n" * 22)
+            (d / variant / "src" / "lib.rs").write_text("\n" * 21 + "pub fn set_admin\n")
         (d / "vulnerable" / "src" / "test.rs").write_text(tests)
         (d / "label.json").write_text(json.dumps(label))
         return tmp_path
@@ -85,7 +85,8 @@ def test_a_label_is_checked_against_its_files(case):
     ("label", "tests", "message"),
     [
         (GOOD | {"id": "other-case"}, None, "does not match the directory"),
-        (GOOD | {"expected": [GOOD["expected"][0] | {"line": 23}]}, None, "not a line of code"),
+        (GOOD | {"expected": [GOOD["expected"][0] | {"line": 23}]}, None, "does not contain"),
+        (GOOD | {"expected": [GOOD["expected"][0] | {"line": 21}]}, None, "does not contain"),
         (GOOD, "fn something_else() {}", "has no test"),
     ],
 )

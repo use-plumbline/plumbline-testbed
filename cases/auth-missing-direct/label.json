@@ -4,7 +4,7 @@
   "class": "missing-authorization",
   "title": "Anyone can replace the admin",
   "expectation": "detect",
-  "expected": [{ "rule": "missing-auth", "file": "vulnerable/src/lib.rs", "line": 22 }],
+  "expected": [{ "rule": "missing-auth", "file": "vulnerable/src/lib.rs", "line": 22, "code": "pub fn set_admin" }],
   "incidental": [
     {
       "rule": "contractmeta-missing",
