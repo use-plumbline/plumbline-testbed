@@ -63,8 +63,12 @@ def score(cases: list[tuple[Path, Label]], recording: Path, binary: Path | None)
             for place in result.detail:
                 print(f"  {place.file}:{place.line} {place.rule}")
             as_labelled &= result.outcome in AS_LABELLED
+    if not as_labelled:
+        # A false alarm hides whether the defect was caught, so a count would mislead.
+        print("not as labelled; no count")
+        return 1
     print(recall(vulnerable))
-    return 0 if as_labelled else 1
+    return 0
 
 
 def read_pin(root: Path) -> str:
