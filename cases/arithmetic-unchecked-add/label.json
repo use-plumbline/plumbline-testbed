@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "arithmetic-unchecked-add",
+  "class": "arithmetic",
+  "title": "One huge amount makes every later call fail",
+  "expectation": "detect",
+  "expected": [
+    {
+      "rule": "unchecked-arithmetic",
+      "file": "vulnerable/src/lib.rs",
+      "line": 18,
+      "code": "total + amount"
+    }
+  ],
+  "incidental": [
+    {
+      "rule": "contractmeta-missing",
+      "file": "vulnerable/src/lib.rs",
+      "line": 10,
+      "why": "The contract has no metadata. That has nothing to do with this defect."
+    }
+  ],
+  "rationale": "The sum can pass i128::MAX. With overflow checks on, that aborts the call.",
+  "impact": "One caller stops everyone else from pledging, for good.",
+  "fix": "Bound the amount, and use checked_add with a contract error.",
+  "test": "one_huge_pledge_blocks_everyone_after_it",
+  "authored_on": "2026-12-25",
+  "limits": "Nothing is transferred, which is why a pledge can be that large. With overflow checks off, the total would wrap instead."
+}

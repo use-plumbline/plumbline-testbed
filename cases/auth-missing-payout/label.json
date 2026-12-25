@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "auth-missing-payout",
+  "class": "missing-authorization",
+  "title": "Anyone can empty the contract's token balance",
+  "expectation": "expected-miss",
+  "expected": [
+    {
+      "rule": null,
+      "file": "vulnerable/src/lib.rs",
+      "line": 21,
+      "code": "pub fn pay"
+    }
+  ],
+  "incidental": [
+    {
+      "rule": "contractmeta-missing",
+      "file": "vulnerable/src/lib.rs",
+      "line": 11,
+      "why": "The contract has no metadata. That has nothing to do with this defect."
+    }
+  ],
+  "miss_reason": "missing-auth looks for storage writes. A token transfer writes nothing in this contract's own storage.",
+  "rationale": "The contract transfers from its own address, which authorizes itself, and pay asks nobody.",
+  "impact": "Any caller takes the whole balance.",
+  "fix": "Load the stored owner and call require_auth on it before the transfer.",
+  "test": "a_stranger_empties_the_treasury",
+  "authored_on": "2026-12-25"
+}

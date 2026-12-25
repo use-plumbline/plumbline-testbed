@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "ttl-never-extended",
+  "class": "storage-lifetime",
+  "title": "A stored entry is left to expire",
+  "expectation": "detect",
+  "expected": [
+    {
+      "rule": "missing-ttl-extension",
+      "file": "vulnerable/src/lib.rs",
+      "line": 16,
+      "code": ".set(&DataKey::Note(who), &value)"
+    }
+  ],
+  "incidental": [
+    {
+      "rule": "contractmeta-missing",
+      "file": "vulnerable/src/lib.rs",
+      "line": 10,
+      "why": "The contract has no metadata. That has nothing to do with this defect."
+    }
+  ],
+  "rationale": "The entry is written to persistent storage and its lifetime is never extended.",
+  "impact": "The entry is archived once the network minimum passes, and must be restored before it can be used.",
+  "fix": "Extend the entry's lifetime when it is written.",
+  "test": "an_entry_gets_only_the_network_minimum",
+  "authored_on": "2026-12-25",
+  "limits": "The minimum is set to 100 ledgers in the test. On a real network it is longer."
+}

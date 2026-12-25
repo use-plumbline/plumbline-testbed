@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "findings": [
+    {
+      "rule": "contractmeta-missing",
+      "severity": "note",
+      "file": "vulnerable/src/lib.rs",
+      "line": 10,
+      "column": 1,
+      "message": "contract declaration has no authored contractmeta! entry"
+    },
+    {
+      "rule": "panic-in-contract",
+      "severity": "warning",
+      "file": "vulnerable/src/lib.rs",
+      "line": 15,
+      "column": 61,
+      "message": "price calls unwrap(), which aborts with an opaque host error when the value is absent"
+    }
+  ],
+  "skipped": [],
+  "summary": {
+    "filesLinted": 1,
+    "findings": 2,
+    "errors": 0,
+    "warnings": 1,
+    "notes": 1
+  }
+}

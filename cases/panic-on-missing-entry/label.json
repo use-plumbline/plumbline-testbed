@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "panic-on-missing-entry",
+  "class": "error-handling",
+  "title": "Asking for something unknown fails without a reason",
+  "expectation": "detect",
+  "expected": [
+    {
+      "rule": "panic-in-contract",
+      "file": "vulnerable/src/lib.rs",
+      "line": 15,
+      "code": ".unwrap()"
+    }
+  ],
+  "incidental": [
+    {
+      "rule": "contractmeta-missing",
+      "file": "vulnerable/src/lib.rs",
+      "line": 10,
+      "why": "The contract has no metadata. That has nothing to do with this defect."
+    }
+  ],
+  "rationale": "unwrap on a missing entry aborts the call.",
+  "impact": "A caller sees the host's error and cannot tell an unknown item from any other failure.",
+  "fix": "Return a contract error when the entry is missing.",
+  "test": "an_unknown_item_fails_without_saying_why",
+  "authored_on": "2026-12-25"
+}

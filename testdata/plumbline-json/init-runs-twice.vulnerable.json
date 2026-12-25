@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "findings": [
+    {
+      "rule": "contractmeta-missing",
+      "severity": "note",
+      "file": "vulnerable/src/lib.rs",
+      "line": 10,
+      "column": 1,
+      "message": "contract declaration has no authored contractmeta! entry"
+    },
+    {
+      "rule": "missing-reinit-guard",
+      "severity": "warning",
+      "file": "vulnerable/src/lib.rs",
+      "line": 18,
+      "column": 12,
+      "message": "initialize is an initializer that can mutate state without a one-shot has/get guard"
+    }
+  ],
+  "skipped": [],
+  "summary": {
+    "filesLinted": 1,
+    "findings": 2,
+    "errors": 0,
+    "warnings": 1,
+    "notes": 1
+  }
+}
