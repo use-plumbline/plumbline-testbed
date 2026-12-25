@@ -1,9 +1,25 @@
 {
   "plumbline_commit": "db3d869839623ab1c0190ecd7f5a6dd771517c33",
   "sha256": {
+    "arithmetic-in-helper.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
+    "arithmetic-in-helper.vulnerable.json": "e0d9b3db690b929de54340f3332fe3fbfc67c15fc7c487ce5a00b77f4d64362e",
     "arithmetic-truncating-cast.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
     "arithmetic-truncating-cast.vulnerable.json": "e0d9b3db690b929de54340f3332fe3fbfc67c15fc7c487ce5a00b77f4d64362e",
+    "arithmetic-unchecked-add.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
+    "arithmetic-unchecked-add.vulnerable.json": "c845400be26dc3bd65db49d265d6e77187b5d10dfa6a5dabe20171880603be29",
     "auth-missing-direct.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
-    "auth-missing-direct.vulnerable.json": "83644c1979bf3070383656a2de3ca4025516226fb880db54858a1ffd13ee4a92"
+    "auth-missing-direct.vulnerable.json": "83644c1979bf3070383656a2de3ca4025516226fb880db54858a1ffd13ee4a92",
+    "auth-missing-payout.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
+    "auth-missing-payout.vulnerable.json": "7271669582c7f91774816e2f32f2e86f40a52d8ccae9c5c18c554a3733875242",
+    "auth-missing-upgrade.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
+    "auth-missing-upgrade.vulnerable.json": "e0d9b3db690b929de54340f3332fe3fbfc67c15fc7c487ce5a00b77f4d64362e",
+    "auth-wrong-party.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
+    "auth-wrong-party.vulnerable.json": "e0d9b3db690b929de54340f3332fe3fbfc67c15fc7c487ce5a00b77f4d64362e",
+    "init-runs-twice.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
+    "init-runs-twice.vulnerable.json": "ae353f9bd0b067293574558995e71ebae2de35357a822d260f900ca1653a0201",
+    "panic-on-missing-entry.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
+    "panic-on-missing-entry.vulnerable.json": "632ce91eaf9610262d4a4992c440575b4e7f86141fd14ed29d99ab18973488ba",
+    "ttl-never-extended.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
+    "ttl-never-extended.vulnerable.json": "f29a64c7489dd8fb55c37a45f1690e1d1e0a20e5b80519f5034716d638a53717"
   }
 }

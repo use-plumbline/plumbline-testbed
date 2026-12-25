@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "arithmetic-in-helper",
+  "class": "arithmetic",
+  "title": "The same overflow, one function away",
+  "expectation": "expected-miss",
+  "expected": [
+    {
+      "rule": "unchecked-arithmetic",
+      "file": "vulnerable/src/lib.rs",
+      "line": 25,
+      "code": "    total + amount"
+    }
+  ],
+  "incidental": [
+    {
+      "rule": "contractmeta-missing",
+      "file": "vulnerable/src/lib.rs",
+      "line": 10,
+      "why": "The contract has no metadata. That has nothing to do with this defect."
+    }
+  ],
+  "miss_reason": "unchecked-arithmetic reads the body of each entry point and does not follow a call into a helper, even in the same file.",
+  "rationale": "The entry point passes both amounts to a helper, and the helper adds them without a check.",
+  "impact": "One caller stops everyone else from pledging, for good.",
+  "fix": "Bound the amount, and use checked_add in the helper.",
+  "test": "one_huge_pledge_blocks_everyone_after_it",
+  "authored_on": "2026-12-25",
+  "limits": "The twin of arithmetic-unchecked-add, to separate what the rule recognises from where it looks."
+}

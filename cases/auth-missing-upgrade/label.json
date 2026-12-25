@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "auth-missing-upgrade",
+  "class": "missing-authorization",
+  "title": "Anyone can replace the contract's code",
+  "expectation": "expected-miss",
+  "expected": [
+    {
+      "rule": null,
+      "file": "vulnerable/src/lib.rs",
+      "line": 22,
+      "code": "pub fn upgrade"
+    }
+  ],
+  "incidental": [
+    {
+      "rule": "contractmeta-missing",
+      "file": "vulnerable/src/lib.rs",
+      "line": 10,
+      "why": "The contract has no metadata. That has nothing to do with this defect."
+    }
+  ],
+  "miss_reason": "missing-auth looks for storage writes, and an upgrade is not one. Plumbline issue 3 proposes a rule for it.",
+  "rationale": "upgrade installs the given code and nothing on its path calls require_auth.",
+  "impact": "Any caller controls everything the contract holds.",
+  "fix": "Load the stored admin and call require_auth on it before the upgrade.",
+  "test": "a_stranger_replaces_the_code",
+  "authored_on": "2026-12-25",
+  "limits": "The replacement code in the test is an empty module, so the test shows the contract's functions disappearing, not a theft."
+}

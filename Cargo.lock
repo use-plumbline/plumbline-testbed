@@ -40,6 +40,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "arithmetic-in-helper-fixed"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "arithmetic-in-helper-vulnerable"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
 name = "arithmetic-truncating-cast-fixed"
 version = "0.0.0"
 dependencies = [
@@ -48,6 +62,20 @@ dependencies = [
 
 [[package]]
 name = "arithmetic-truncating-cast-vulnerable"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "arithmetic-unchecked-add-fixed"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "arithmetic-unchecked-add-vulnerable"
 version = "0.0.0"
 dependencies = [
  "soroban-sdk",
@@ -204,6 +232,48 @@ dependencies = [
 
 [[package]]
 name = "auth-missing-direct-vulnerable"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "auth-missing-payout-fixed"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "auth-missing-payout-vulnerable"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "auth-missing-upgrade-fixed"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "auth-missing-upgrade-vulnerable"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "auth-wrong-party-fixed"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "auth-wrong-party-vulnerable"
 version = "0.0.0"
 dependencies = [
  "soroban-sdk",
@@ -1003,6 +1073,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8e04e2fd2b8188ea827b32ef11de88377086d690286ab35747ef7f9bf3ccb590"
 
 [[package]]
+name = "init-runs-twice-fixed"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "init-runs-twice-vulnerable"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
 name = "itertools"
 version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1286,6 +1370,20 @@ dependencies = [
  "elliptic-curve",
  "primeorder",
  "sha2",
+]
+
+[[package]]
+name = "panic-on-missing-entry-fixed"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "panic-on-missing-entry-vulnerable"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
 ]
 
 [[package]]
@@ -2049,6 +2147,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e"
 dependencies = [
  "pin-project-lite",
+]
+
+[[package]]
+name = "ttl-never-extended-fixed"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "ttl-never-extended-vulnerable"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
 ]
 
 [[package]]

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "auth-wrong-party",
+  "class": "missing-authorization",
+  "title": "A stranger's own signature is enough to replace the admin",
+  "expectation": "expected-miss",
+  "expected": [
+    {
+      "rule": "missing-auth",
+      "file": "vulnerable/src/lib.rs",
+      "line": 23,
+      "code": "pub fn set_admin"
+    }
+  ],
+  "incidental": [
+    {
+      "rule": "contractmeta-missing",
+      "file": "vulnerable/src/lib.rs",
+      "line": 10,
+      "why": "The contract has no metadata. That has nothing to do with this defect."
+    }
+  ],
+  "miss_reason": "missing-auth asks whether anyone was asked to authorize, not whether it was the right party. The rule's own fix text warns about this shape.",
+  "rationale": "require_auth is called on an address the caller chose, and that address is never compared with the stored admin.",
+  "impact": "Any caller becomes the admin.",
+  "fix": "Compare the caller with the stored admin, or call require_auth on the stored admin itself.",
+  "test": "a_stranger_authorizes_as_themselves_and_takes_over",
+  "authored_on": "2026-12-25"
+}

@@ -63,5 +63,19 @@ def test_the_repository_scores_as_labelled(capsys):
     assert "arithmetic-truncating-cast vulnerable: expected-miss-confirmed" in out
 
 
+def test_a_run_that_is_not_as_labelled_gives_no_count(tmp_path, capsys):
+    shutil.copytree(ROOT / "cases", tmp_path / "cases")
+    shutil.copy(ROOT / "plumbline.pin", tmp_path)
+    recording = tmp_path / "testdata" / "plumbline-json"
+    shutil.copytree(RECORDING, recording)
+    silent = (recording / "auth-missing-direct.fixed.json").read_text()
+    (recording / "auth-missing-direct.vulnerable.json").write_text(silent)
+    plumb.write_manifest(recording, read_pin(ROOT))
+    assert main(["score", "--root", str(tmp_path)]) == 1
+    out = capsys.readouterr().out
+    assert "auth-missing-direct vulnerable: missed" in out
+    assert "defects caught" not in out
+
+
 def test_a_missing_binary_is_not_a_pass(capsys):
     assert main(["score", "--plumbline", "/nonexistent"]) == 2

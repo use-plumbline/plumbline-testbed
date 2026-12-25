@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "findings": [],
+  "skipped": [],
+  "summary": {
+    "filesLinted": 1,
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "notes": 0
+  }
+}

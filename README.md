@@ -3,12 +3,23 @@
 Small Soroban contracts with a known defect and a fixed twin, used to measure what
 [Plumbline](https://github.com/use-plumbline/plumbline) catches and what it misses.
 
-**Status: pre-alpha. Two cases.**
+**Status: pre-alpha. Ten cases: Plumbline catches five and misses five.**
 
 | Case | Defect | Plumbline |
 |---|---|---|
 | [auth-missing-direct](cases/auth-missing-direct) | Anyone can replace the admin | caught |
+| [auth-wrong-party](cases/auth-wrong-party) | A stranger's own signature is enough to replace the admin | **missed** |
+| [auth-missing-payout](cases/auth-missing-payout) | Anyone can empty the contract's token balance | **missed** |
+| [auth-missing-upgrade](cases/auth-missing-upgrade) | Anyone can replace the contract's code | **missed** |
+| [init-runs-twice](cases/init-runs-twice) | A second initialize replaces the admin | caught |
+| [arithmetic-unchecked-add](cases/arithmetic-unchecked-add) | One huge amount makes every later call fail | caught |
+| [arithmetic-in-helper](cases/arithmetic-in-helper) | The same overflow, one function away | **missed** |
 | [arithmetic-truncating-cast](cases/arithmetic-truncating-cast) | A deposit of -1 is credited as 18446744073709551615 | **missed** |
+| [panic-on-missing-entry](cases/panic-on-missing-entry) | Asking for something unknown fails without a reason | caught |
+| [ttl-never-extended](cases/ttl-never-extended) | A stored entry is left to expire | caught |
+
+Five of ten is a description of this list, not a detection rate. The misses were chosen
+because Plumbline was expected to miss them. Each label says why.
 
 ## Why
 

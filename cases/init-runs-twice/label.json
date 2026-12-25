@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "init-runs-twice",
+  "class": "initialization",
+  "title": "A second initialize replaces the admin",
+  "expectation": "detect",
+  "expected": [
+    {
+      "rule": "missing-reinit-guard",
+      "file": "vulnerable/src/lib.rs",
+      "line": 18,
+      "code": "pub fn initialize"
+    }
+  ],
+  "incidental": [
+    {
+      "rule": "contractmeta-missing",
+      "file": "vulnerable/src/lib.rs",
+      "line": 10,
+      "why": "The contract has no metadata. That has nothing to do with this defect."
+    }
+  ],
+  "rationale": "initialize never checks whether it has already run. It asks the new admin to authorize, which a stranger can do.",
+  "impact": "Any caller becomes the admin.",
+  "fix": "Return an error if an admin is already stored, or use a constructor.",
+  "test": "a_second_initialize_takes_the_contract",
+  "authored_on": "2026-12-25"
+}
