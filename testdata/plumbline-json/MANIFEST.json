@@ -25,6 +25,8 @@
     "auth-wrong-party.vulnerable.json": "e0d9b3db690b929de54340f3332fe3fbfc67c15fc7c487ce5a00b77f4d64362e",
     "init-runs-twice.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
     "init-runs-twice.vulnerable.json": "ae353f9bd0b067293574558995e71ebae2de35357a822d260f900ca1653a0201",
+    "panic-in-helper.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
+    "panic-in-helper.vulnerable.json": "e0d9b3db690b929de54340f3332fe3fbfc67c15fc7c487ce5a00b77f4d64362e",
     "panic-on-missing-entry.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
     "panic-on-missing-entry.vulnerable.json": "632ce91eaf9610262d4a4992c440575b4e7f86141fd14ed29d99ab18973488ba",
     "ttl-never-extended.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
