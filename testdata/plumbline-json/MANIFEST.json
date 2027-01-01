@@ -26,6 +26,8 @@
     "panic-on-missing-entry.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
     "panic-on-missing-entry.vulnerable.json": "632ce91eaf9610262d4a4992c440575b4e7f86141fd14ed29d99ab18973488ba",
     "ttl-never-extended.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
-    "ttl-never-extended.vulnerable.json": "f29a64c7489dd8fb55c37a45f1690e1d1e0a20e5b80519f5034716d638a53717"
+    "ttl-never-extended.vulnerable.json": "f29a64c7489dd8fb55c37a45f1690e1d1e0a20e5b80519f5034716d638a53717",
+    "ttl-one-entry-forgotten.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
+    "ttl-one-entry-forgotten.vulnerable.json": "db19ef358748fcebab3f018bd56ae598a97362cf075ea8006a42c33d3f1971fe"
   }
 }

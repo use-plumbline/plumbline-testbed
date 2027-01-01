@@ -2206,6 +2206,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "ttl-one-entry-forgotten-fixed"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "ttl-one-entry-forgotten-vulnerable"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
 name = "typenum"
 version = "1.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
