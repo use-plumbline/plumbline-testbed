@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "auth-claim-once",
+  "class": "missing-authorization",
+  "title": "Anyone can claim a prize before the winner does",
+  "expectation": "expected-miss",
+  "expected": [
+    {
+      "rule": "missing-auth",
+      "file": "vulnerable/src/lib.rs",
+      "line": 30,
+      "code": "pub fn claim"
+    }
+  ],
+  "incidental": [
+    {
+      "rule": "contractmeta-missing",
+      "file": "vulnerable/src/lib.rs",
+      "line": 19,
+      "why": "The contract has no metadata. That has nothing to do with this defect."
+    }
+  ],
+  "miss_reason": "missing-auth skips a function that stops when a key already exists, because that is how a contract is initialized once. Here the key holds the round, so the function runs once for every round.",
+  "rationale": "claim checks that the round has not been claimed, and never asks the winner.",
+  "impact": "The first caller takes the prize, and the winner is told it is gone.",
+  "fix": "Load the winner from storage and call require_auth on it.",
+  "test": "a_stranger_claims_the_prize_first",
+  "authored_on": "2027-01-01",
+  "limits": "The contract records who was paid and moves no tokens."
+}

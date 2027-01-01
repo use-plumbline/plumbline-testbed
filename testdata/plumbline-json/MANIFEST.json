@@ -7,6 +7,8 @@
     "arithmetic-truncating-cast.vulnerable.json": "e0d9b3db690b929de54340f3332fe3fbfc67c15fc7c487ce5a00b77f4d64362e",
     "arithmetic-unchecked-add.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
     "arithmetic-unchecked-add.vulnerable.json": "c845400be26dc3bd65db49d265d6e77187b5d10dfa6a5dabe20171880603be29",
+    "auth-claim-once.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
+    "auth-claim-once.vulnerable.json": "9b83ee9c7b913ae300f199c1a363bcdede720ee1c42daeb59cac2a93384cf449",
     "auth-missing-direct.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
     "auth-missing-direct.vulnerable.json": "83644c1979bf3070383656a2de3ca4025516226fb880db54858a1ffd13ee4a92",
     "auth-missing-payout.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
