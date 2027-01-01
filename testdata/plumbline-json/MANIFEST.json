@@ -1,6 +1,8 @@
 {
   "plumbline_commit": "b9b2334afa578f4482bfd0f803a045cc5d2d0b2d",
   "sha256": {
+    "accounting-fee-credited.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
+    "accounting-fee-credited.vulnerable.json": "814d32f339355ecd94e2c7279d6ce3d90575ece6ca15b29feac7c3ccc8ba34d0",
     "arithmetic-in-helper.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
     "arithmetic-in-helper.vulnerable.json": "e0d9b3db690b929de54340f3332fe3fbfc67c15fc7c487ce5a00b77f4d64362e",
     "arithmetic-truncating-cast.fixed.json": "e317af0fd6a16a0c8ea3052a8110548abb2658dc359de2e86eec0034447d80c6",
