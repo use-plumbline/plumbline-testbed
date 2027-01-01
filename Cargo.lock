@@ -280,6 +280,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "auth-on-one-path-fixed"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "auth-on-one-path-vulnerable"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
 name = "auth-wrong-party-fixed"
 version = "0.0.0"
 dependencies = [
