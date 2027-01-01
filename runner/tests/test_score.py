@@ -11,7 +11,7 @@ OTHER = Place("panic-in-contract", FILE, 22)
 
 
 def label(expectation="detect", expected=(DEFECT,)):
-    return Label("a-case", expectation, expected, (META,), "t")
+    return Label("a-case", expectation, expected, (META,), "t", "A title")
 
 
 def found(*places, incomplete=False):

@@ -37,6 +37,9 @@ class Label:
     expected: tuple[Place, ...]
     incidental: tuple[Place, ...]
     test: str
+    title: str
+    # Why Plumbline is expected to be wrong. "" when it is not.
+    reason: str = ""
 
 
 def parse(text: str) -> Label:
@@ -73,7 +76,8 @@ def parse(text: str) -> Label:
         raise LabelError("expected is empty: say where the defect is")
     if len({*expected, *incidental}) != len(expected) + len(incidental):
         raise LabelError("the same finding is listed twice")
-    return Label(data["id"], expectation, expected, incidental, data["test"])
+    reason = data.get(REASON_FOR.get(expectation, ""), "")
+    return Label(data["id"], expectation, expected, incidental, data["test"], data["title"], reason)
 
 
 def _places(items, name, *, rule_optional=False, says="code") -> tuple[Place, ...]:
