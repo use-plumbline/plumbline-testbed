@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "ttl-one-entry-forgotten",
+  "class": "storage-lifetime",
+  "title": "One of two stored entries is left to expire",
+  "expectation": "expected-miss",
+  "expected": [
+    {
+      "rule": "missing-ttl-extension",
+      "file": "vulnerable/src/lib.rs",
+      "line": 28,
+      "code": ".set(&key, &score)"
+    }
+  ],
+  "incidental": [
+    {
+      "rule": "contractmeta-missing",
+      "file": "vulnerable/src/lib.rs",
+      "line": 14,
+      "why": "The contract has no metadata. That has nothing to do with this defect."
+    }
+  ],
+  "miss_reason": "missing-ttl-extension is satisfied by one extend_ttl on persistent storage anywhere in the file. Extending the name hides that the score is not extended.",
+  "rationale": "set_name extends the entry it writes and set_score does not.",
+  "impact": "A player's score is archived long before the name, and must be restored before it can be used.",
+  "fix": "Extend the score when it is written.",
+  "test": "the_score_expires_long_before_the_name",
+  "authored_on": "2027-01-01",
+  "limits": "The minimum is set to 100 ledgers in the test. On a real network it is longer."
+}

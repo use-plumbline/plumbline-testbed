@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "accounting-fee-credited",
+  "class": "accounting",
+  "title": "Savers are credited with the fee they paid",
+  "expectation": "expected-miss",
+  "expected": [
+    {
+      "rule": null,
+      "file": "vulnerable/src/lib.rs",
+      "line": 47,
+      "code": ".checked_add(amount)"
+    }
+  ],
+  "incidental": [
+    {
+      "rule": "contractmeta-missing",
+      "file": "vulnerable/src/lib.rs",
+      "line": 21,
+      "why": "The contract has no metadata. That has nothing to do with this defect."
+    }
+  ],
+  "miss_reason": "No rule looks at amounts. Every call is authorized and every sum is checked, so nothing looks wrong one line at a time.",
+  "rationale": "The fee leaves the contract, and the saver is still credited with the whole deposit.",
+  "impact": "The contract owes more than it holds, and the last saver to withdraw cannot be paid.",
+  "fix": "Credit the deposit less the fee.",
+  "test": "the_last_saver_cannot_be_paid",
+  "authored_on": "2027-01-01"
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "auth-on-one-path",
+  "class": "missing-authorization",
+  "title": "Anyone can set the fee to zero",
+  "expectation": "expected-miss",
+  "expected": [
+    {
+      "rule": "missing-auth",
+      "file": "vulnerable/src/lib.rs",
+      "line": 32,
+      "code": "pub fn set_fee"
+    }
+  ],
+  "incidental": [
+    {
+      "rule": "contractmeta-missing",
+      "file": "vulnerable/src/lib.rs",
+      "line": 18,
+      "why": "The contract has no metadata. That has nothing to do with this defect."
+    }
+  ],
+  "miss_reason": "missing-auth asks whether require_auth is called anywhere in the function. It does not ask whether every path to the write goes through it.",
+  "rationale": "The admin is asked only when the fee goes up.",
+  "impact": "Any caller can lower the fee to zero.",
+  "fix": "Call require_auth before looking at the new fee.",
+  "test": "a_stranger_sets_the_fee_to_zero",
+  "authored_on": "2027-01-01"
+}

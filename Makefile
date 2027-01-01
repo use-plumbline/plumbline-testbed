@@ -1,4 +1,4 @@
-.PHONY: test lint score record
+.PHONY: test lint score record report
 
 # Everything here works offline once dependencies are fetched. For Python:
 #   python -m pip install -r runner/requirements-dev.txt
@@ -19,3 +19,7 @@ score:
 # Rewrites the recording. PLUMBLINE must be built from the commit in plumbline.pin.
 record:
 	PYTHONPATH=runner/src python -m testbed record --plumbline $(PLUMBLINE)
+
+# Writes docs/recall-run.md from the labels and the recording.
+report:
+	PYTHONPATH=runner/src python -m testbed report

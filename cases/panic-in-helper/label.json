@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "panic-in-helper",
+  "class": "error-handling",
+  "title": "A helper fails without a reason",
+  "expectation": "expected-miss",
+  "expected": [
+    {
+      "rule": "panic-in-contract",
+      "file": "vulnerable/src/lib.rs",
+      "line": 20,
+      "code": "DataKey::Stock(item)).unwrap()"
+    }
+  ],
+  "incidental": [
+    {
+      "rule": "contractmeta-missing",
+      "file": "vulnerable/src/lib.rs",
+      "line": 10,
+      "why": "The contract has no metadata. That has nothing to do with this defect."
+    }
+  ],
+  "miss_reason": "panic-in-contract looks inside entry points only. This unwrap is in a function that an entry point calls.",
+  "rationale": "stock unwraps an entry that may not exist, and in_stock calls it with whatever the caller sent.",
+  "impact": "The caller gets the host's own error and cannot tell an unknown item from a broken contract.",
+  "fix": "Return a contract error when the entry is missing.",
+  "test": "an_unknown_item_fails_without_saying_why",
+  "authored_on": "2027-01-01"
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "findings": [
+    {
+      "rule": "contractmeta-missing",
+      "severity": "note",
+      "file": "vulnerable/src/lib.rs",
+      "line": 10,
+      "column": 1,
+      "message": "contract declaration has no authored contractmeta! entry"
+    }
+  ],
+  "skipped": [],
+  "summary": {
+    "filesLinted": 1,
+    "findings": 1,
+    "errors": 0,
+    "warnings": 0,
+    "notes": 1
+  }
+}

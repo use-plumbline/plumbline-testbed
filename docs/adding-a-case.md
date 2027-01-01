@@ -11,7 +11,8 @@ A case is one defect, small enough to read in a minute.
    works. Plumbline must report nothing at all on it, so it needs a `contractmeta!`.
 4. Run Plumbline on `vulnerable` and read every finding. Write `label.json`.
 5. Run `make record PLUMBLINE=...` with a build of the commit in `plumbline.pin`, then
-   `make lint test score`.
+   `make report lint test`. The report rewrites [the results page](recall-run.md). Update the
+   count in the README too: a test compares them.
 
 Write the contract yourself. Do not copy one from a live protocol, an audit report or
 Plumbline's own fixtures. Those fixtures were used to build the rules, so passing them

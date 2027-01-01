@@ -3,6 +3,20 @@
 version = 4
 
 [[package]]
+name = "accounting-fee-credited-fixed"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "accounting-fee-credited-vulnerable"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
 name = "ahash"
 version = "0.8.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -224,6 +238,34 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
 
 [[package]]
+name = "auth-claim-once-fixed"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "auth-claim-once-vulnerable"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "auth-in-another-file-fixed"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "auth-in-another-file-vulnerable"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
 name = "auth-missing-direct-fixed"
 version = "0.0.0"
 dependencies = [
@@ -260,6 +302,20 @@ dependencies = [
 
 [[package]]
 name = "auth-missing-upgrade-vulnerable"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "auth-on-one-path-fixed"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "auth-on-one-path-vulnerable"
 version = "0.0.0"
 dependencies = [
  "soroban-sdk",
@@ -1373,6 +1429,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "panic-in-helper-fixed"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "panic-in-helper-vulnerable"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
 name = "panic-on-missing-entry-fixed"
 version = "0.0.0"
 dependencies = [
@@ -2158,6 +2228,20 @@ dependencies = [
 
 [[package]]
 name = "ttl-never-extended-vulnerable"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "ttl-one-entry-forgotten-fixed"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "ttl-one-entry-forgotten-vulnerable"
 version = "0.0.0"
 dependencies = [
  "soroban-sdk",
