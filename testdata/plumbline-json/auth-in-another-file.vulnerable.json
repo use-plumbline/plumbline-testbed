@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "findings": [
+    {
+      "rule": "missing-auth",
+      "severity": "error",
+      "file": "vulnerable/src/lib.rs",
+      "line": 39,
+      "column": 12,
+      "message": "set_limit writes storage but no path through it calls require_auth (write at line 41)"
+    }
+  ],
+  "skipped": [],
+  "summary": {
+    "filesLinted": 2,
+    "findings": 1,
+    "errors": 1,
+    "warnings": 0,
+    "notes": 0
+  }
+}

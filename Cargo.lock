@@ -238,6 +238,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "auth-in-another-file-fixed"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "auth-in-another-file-vulnerable"
+version = "0.0.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
 name = "auth-missing-direct-fixed"
 version = "0.0.0"
 dependencies = [

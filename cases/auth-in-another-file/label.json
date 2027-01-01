@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "auth-in-another-file",
+  "class": "missing-authorization",
+  "title": "Correct code, with its check in another file",
+  "expectation": "expected-false-alarm",
+  "expected": [
+    {
+      "rule": "missing-auth",
+      "file": "vulnerable/src/lib.rs",
+      "line": 39,
+      "code": "fn set_limit"
+    }
+  ],
+  "incidental": [],
+  "fp_reason": "Plumbline reads one file at a time, so it cannot see that access::require_admin calls require_auth.",
+  "rationale": "set_limit asks the admin through a function in access.rs. There is no defect.",
+  "impact": "None. A reader has to open the other file to dismiss the finding.",
+  "fix": "Nothing to fix in the contract. The fixed twin has the same function in the same file, and Plumbline accepts it.",
+  "test": "only_the_admin_can_set_the_limit",
+  "authored_on": "2027-01-01"
+}
